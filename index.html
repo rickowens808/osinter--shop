@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINTER SHOP | Premium Stars</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ОСНОВНЫЕ ПЕРЕМЕННЫЕ ЦВЕТОВ */
+        :root {
+            --bg-dark: #0a0a0a;
+            --accent-red: #8b0000; /* Темно-бордовый */
+            --bright-red: #d32f2f; /* Глубокий красный для акцентов */
+            --text-white: #f5f5f5;
+            --text-dim: #777777;
+            --font-mono: 'Roboto Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-mono);
+            overflow: hidden; /* Скрываем стандартный скролл, чтобы работал snap */
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ СКРОЛЛА */
+        .scroll-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Включает "прилипание" секций */
+            scroll-behavior: smooth;
+        }
+
+        section {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            text-align: center;
+        }
+
+        /* ЭФФЕКТ ШУМА НА ФОНЕ */
+        section::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ТИПОГРАФИКА */
+        h1 {
+            font-size: clamp(2rem, 10vw, 4.5rem);
+            color: var(--bright-red);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px rgba(211, 47, 47, 0.4);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-white);
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .section-tag {
+            color: var(--accent-red);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        p {
+            max-width: 700px;
+            line-height: 1.8;
+            font-weight: 300;
+            color: #ccc;
+        }
+
+        /* СТИЛЬ КНОПКИ */
+        .btn-link {
+            display: inline-block;
+            padding: 18px 45px;
+            margin: 25px 0;
+            color: var(--text-white);
+            text-decoration: none;
+            border: 1px solid var(--accent-red);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: rgba(139, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        .btn-link:hover {
+            background: var(--accent-red);
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* КРЕДИТЫ (АВТОР) */
+        .visionary-credit {
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+        }
+
+        .visionary-credit span {
+            color: var(--bright-red);
+            border-bottom: 1px solid var(--accent-red);
+        }
+
+        /* ДЕКОРАТИВНАЯ ЛИНИЯ */
+        .line {
+            width: 40px;
+            height: 1px;
+            background: var(--accent-red);
+            margin: 25px 0;
+        }
+
+        /* ИНДИКАТОР СКРОЛЛА (ТОЧКИ) */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: rgba(139, 0, 0, 0.4);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        /* ФУТЕР (ДИСКЛЕЙМЕР) */
+        .disclaimer-text {
+            font-size: 0.75rem;
+            color: #444;
+            max-width: 400px;
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            p { font-size: 0.9rem; }
+            .nav-dots { display: none; } /* Скрываем точки на мобилках */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="scroll-container">
+        
+        <section id="home">
+            <span class="section-tag">Добро пожаловать</span>
+            <h1>@osintershop_bot</h1>
+            <p class="hero-subtitle">Лучший магазин по продаже Telegram Stars на рынке.</p>
+            
+            <a href="https://t.me/osintershop_bot" target="_blank" class="btn-link">
+                Launch Bot
+            </a>
+
+            <div class="visionary-credit">
+                Crafted by the visionary <span>@fuckbryx</span>
+            </div>
+        </section>
+
+        <section id="philosophy">
+            <span class="section-tag">01. Доктрина</span>
+            <h2>Свобода слова</h2>
+            <div class="line"></div>
+            <p>
+                В цифровую эпоху информация стала высшей ценностью. Мы верим, что право на 
+                свободное выражение мысли — это фундамент, на котором строится независимое 
+                будущее. Наша цель — обеспечить доступ к инструментам, которые делают 
+                голос каждого слышимым.
+            </p>
+        </section>
+
+        <section id="history">
+            <span class="section-tag">02. Информационные технологии</span>
+            <h2>История OSINT</h2>
+            <div class="line"></div>
+            <p>
+                Разведка по открытым источникам (OSINT) прошла путь от анализа газетных вырезок 
+                до сложнейших алгоритмов обработки данных в сети. Сегодня это инструмент 
+                прозрачности, позволяющий любому человеку проверять факты и видеть скрытые связи. 
+                Знание — это сила, доступная каждому.
+            </p>
+        </section>
+
+        <section id="nft">
+            <span class="section-tag">03.NFT активы</span>
+            <h2>NFTs in Telegram</h2>
+            <div class="line"></div>
+            <p>
+                NFT в экосистеме Telegram (через платформу Fragment) — это не просто картинки. 
+                Это право владения уникальными именами пользователей и анонимными номерами. 
+                Это децентрализованные активы на блокчейне TON, которые гарантируют вашу 
+                цифровую суверенность и безопасность.
+            </p>
+        </section>
+
+        <section id="disclaimer">
+            <span class="section-tag">Конец</span>
+            <div class="disclaimer-text">
+                <p>
+                   Все события и персонажи, имеющие отношение к реальности, являются чистой случайностью.
+Этот интерфейс — творческое выражение цифровой свободы и культуры OSINT.
+                </p>
+                <br>
+                <p style="color: #222;">SYSTEM STATUS: ENCRYPTED</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Подсветка активной точки при скролле
+        const container = document.querySelector('.scroll-container');
+        const dots = document.querySelectorAll('.dot');
+        const sections = document.querySelectorAll('section');
+
+        container.addEventListener('scroll', () => {
+            let current = 0;
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                if (container.scrollTop >= sectionTop - 150) {
+                    current = index;
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.style.background = (index === current) ? "#d32f2f" : "rgba(139, 0, 0, 0.4)";
+                dot.style.transform = (index === current) ? "scale(1.8)" : "scale(1)";
+            });
+        });
+    </script>
+</body>
+</html>
